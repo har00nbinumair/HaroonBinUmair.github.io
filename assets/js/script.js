@@ -21,9 +21,6 @@ if (switchThemeBtn) {
     });
 }
 
-//AOS Initiliaze
-AOS.init();
-
 // Fixed Header & back to top button on Scroll
 window.addEventListener('scroll', () => {
     // fixed header
@@ -43,7 +40,7 @@ window.addEventListener('scroll', () => {
     } else if (window.scrollY <= 400 && backToTopButton.style.display === 'block') {
         backToTopButton.style.display = 'none';
     }
-});
+}, { passive: true });
 
 
 //jumping to top function
@@ -52,24 +49,19 @@ function scrollToTop(){
     document.documentElement.scrollTop = 0;
 }
 
-//Testimonial Slider
-$(document).ready(function(){
-    $("#testimonial-slider").owlCarousel({
-        items:3,
-        nav:true,
-        loop: true,
-        autoplay: true,
-        autoplayTimeout: 3000,
-        responsive:{
-            0:{
-                items:1,
-            },
-            768:{
-                items:2,
-            },
-            1170:{
-                items:3,
-            }
-        }
-    });
-});
+// Load analytics after the first interaction window, so it never blocks rendering.
+function loadClarity() {
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "phycesbqlg");
+}
+
+if ('requestIdleCallback' in window) {
+    requestIdleCallback(loadClarity, { timeout: 3000 });
+} else {
+    window.addEventListener('load', function () {
+        setTimeout(loadClarity, 1500);
+    }, { once: true });
+}

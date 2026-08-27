@@ -5,62 +5,633 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Primary Meta Tags -->
-    <title>Haroon Bin Umair - Mobile Application Developer</title>
+    <title>Haroon Bin Umair | Kotlin Multiplatform Mobile App Developer</title>
 
-    <meta name="title" content="Haroon Bin Umair - Mobile Application Developer">
-<meta name="description" content="Haroon Bin Umair - Mobile Application Developer specializing in Kotlin and Compose Multiplatform. Building high-quality Android and iOS apps with modern UI and seamless performance.">
-    <meta name="keywords" content="Haroon Bin Umair, Mobile Application Developer, Kotlin, Kotlin Multiplatform, Portfolio, Compose Multiplatform, Android, IOS, XML, Jetpack Compose, KMP">
+    <meta name="title" content="Haroon Bin Umair | Kotlin Multiplatform Mobile App Developer">
+    <meta name="description" content="Portfolio of Haroon Bin Umair, a Kotlin Multiplatform and Compose Multiplatform developer building Android and iOS apps, Jetpack Compose interfaces, automation tools, and performant mobile experiences.">
+    <meta name="keywords" content="Haroon Bin Umair, Kotlin developer, Kotlin Multiplatform developer, Compose Multiplatform developer, Android developer, iOS developer, mobile app developer, Jetpack Compose, KMP developer, cross-platform app developer, portfolio">
     <meta name="author" content="Haroon Bin Umair">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#05070f">
 
     <!-- Open Graph Meta Tags / Facebook -->
-    <meta property="og:title" content="Haroon Bin Umair - Mobile Application Developer">
-    <meta property="og:description" content="Haroon Bin Umair - Mobile Application Developer specializing in Kotlin and Compose Multiplatform. Building high-quality Android and iOS apps with modern UI and seamless performance.">
+    <meta property="og:title" content="Haroon Bin Umair | Kotlin Multiplatform Developer">
+    <meta property="og:description" content="Kotlin Multiplatform and Compose Multiplatform portfolio featuring Android, iOS, navigation, language learning, keyboard, calling, and automation projects.">
     <meta property="og:image" content="assets/images/banner.webp">
+    <meta property="og:image:alt" content="Haroon Bin Umair mobile app developer portfolio banner">
     <meta property="og:url" content="/">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Haroon Bin Umair Portfolio">
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Haroon Bin Umair - Mobile Application Developer">
-    <meta name="twitter:description" content="Haroon Bin Umair - Mobile Application Developer specializing in Kotlin and Compose Multiplatform. Building high-quality Android and iOS apps with modern UI and seamless performance.">
+    <meta name="twitter:title" content="Haroon Bin Umair | Kotlin Multiplatform Developer">
+    <meta name="twitter:description" content="Android, iOS, Kotlin Multiplatform, Compose Multiplatform, Jetpack Compose, and automation projects by Haroon Bin Umair.">
     <meta name="twitter:image" content="assets/images/banner.webp">
+    <meta name="twitter:image:alt" content="Haroon Bin Umair mobile app developer portfolio banner">
 
     <!-- Favicon -->
-    <link rel="icon" href="assets/images/portrait.png" type="image/x-icon">
-
-    <!-- Google Fonts: Rubik -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Rubik&amp;display=swap">
+    <link rel="icon" href="assets/images/portrait-360.png" type="image/png">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="assets/css/aos.css">
-    <link rel="stylesheet" href="assets/css/owl.carousel.min.css">
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/bootstrap-icons.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
 
-    <!-- Preload Important resources -->
-    <link rel="preload" href="assets/css/aos.css" as="style" >
-    <link rel="preload" href="assets/css/owl.carousel.min.css" as="style" >
-    <link rel="preload" href="assets/css/bootstrap.min.css" as="style" />
-    <link rel="preload" href="assets/css/bootstrap-icons.min.css" as="style" />
-    <link rel="preload" href="assets/css/style.css" as="style" />
+    <style>
+    /* =========================================================
+       NAVIGATION
+       Active section is highlighted dynamically by JavaScript
+       ========================================================= */
 
-    <!-- MS-Clarity Analytics -->
-    <script type="text/javascript">
-        (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "phycesbqlg");
+    #navbar .navbar-nav .nav-link {
+        position: relative;
+        border-bottom: 0 !important;
+        box-shadow: none !important;
+        transition: color 0.25s ease;
+    }
+
+    /* Dark mode navigation */
+    body[data-bs-theme="dark"] #navbar .navbar-nav .nav-link {
+        color: rgba(255, 255, 255, 0.62) !important;
+    }
+
+    body[data-bs-theme="dark"] #navbar .navbar-nav .nav-link.active {
+        color: #ffffff !important;
+        font-weight: 600;
+    }
+
+    /* Light mode navigation */
+    body[data-bs-theme="light"] #navbar .navbar-nav .nav-link {
+        color: #5f6470 !important;
+    }
+
+    body[data-bs-theme="light"] #navbar .navbar-nav .nav-link:hover {
+        color: #20242d !important;
+    }
+
+    body[data-bs-theme="light"] #navbar .navbar-nav .nav-link.active {
+        color: #171a21 !important;
+        font-weight: 600;
+    }
+
+    /* Active navigation underline */
+    #navbar .navbar-nav .nav-link.active::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -8px;
+        height: 3px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #ef476f, #00b4d8);
+    }
+
+    #navbar .navbar-nav .nav-link:not(.active)::after {
+        content: none !important;
+    }
+
+
+    /* =========================================================
+       LIGHT MODE
+       ========================================================= */
+
+    body[data-bs-theme="light"] {
+        background:
+            radial-gradient(
+                circle at 10% 15%,
+                rgba(72, 99, 255, 0.07),
+                transparent 32%
+            ),
+            radial-gradient(
+                circle at 90% 75%,
+                rgba(239, 71, 111, 0.06),
+                transparent 32%
+            ),
+            #f8f9fd;
+
+        color: #20242d;
+    }
+
+    /* Header */
+    body[data-bs-theme="light"] #header {
+        background: rgba(248, 249, 253, 0.82);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(30, 35, 50, 0.06);
+    }
+
+    /* Logo */
+    body[data-bs-theme="light"] #navbar .navbar-brand,
+    body[data-bs-theme="light"] #navbar .logo {
+        color: #171a21 !important;
+    }
+
+    body[data-bs-theme="light"] #navbar .logo-name {
+        color: #171a21 !important;
+    }
+
+    /* Theme switch */
+    body[data-bs-theme="light"] #switchTheme {
+        color: #20242d !important;
+    }
+
+    body[data-bs-theme="light"] #switchTheme:hover {
+        color: #ef476f !important;
+    }
+
+    /* Mobile menu icon */
+    body[data-bs-theme="light"] .toggle-icon {
+        color: #20242d !important;
+    }
+
+
+    /* =========================================================
+       HERO - LIGHT MODE
+       ========================================================= */
+
+    body[data-bs-theme="light"] #hero {
+        background:
+            radial-gradient(
+                circle at 75% 45%,
+                rgba(72, 99, 255, 0.06),
+                transparent 30%
+            ),
+            transparent;
+    }
+
+    body[data-bs-theme="light"] #hero .h3 {
+        color: #20242d;
+    }
+
+    body[data-bs-theme="light"] #hero .name {
+        color: #20242d;
+    }
+
+    body[data-bs-theme="light"] #hero .name span {
+        background: linear-gradient(
+            90deg,
+            #ef476f,
+            #a846a8,
+            #3578e5
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    body[data-bs-theme="light"] #hero .tagline {
+        color: #626875;
+    }
+
+    /* Developer badge */
+    body[data-bs-theme="light"] #hero .btn-showcase {
+        color: #303540 !important;
+        background: rgba(255, 255, 255, 0.75);
+        border: 1px solid rgba(111, 76, 255, 0.35);
+        box-shadow: 0 6px 20px rgba(40, 45, 70, 0.06);
+    }
+
+    body[data-bs-theme="light"] #hero .btn-showcase:hover {
+        background: #ffffff;
+        border-color: rgba(111, 76, 255, 0.55);
+    }
+
+
+    /* =========================================================
+       SOCIAL ICONS
+       ========================================================= */
+
+    body[data-bs-theme="light"] #hero .social-icons a {
+        color: #171a21 !important;
+    }
+
+    body[data-bs-theme="light"] #hero .social-icons a:hover {
+        color: #ef476f !important;
+    }
+
+
+    /* =========================================================
+       HERO BUTTONS
+       ========================================================= */
+
+    body[data-bs-theme="light"] #hero .primary-bg-btn {
+        color: #ffffff !important;
+        background: #4169e1 !important;
+        border: 0;
+        box-shadow: 0 8px 20px rgba(65, 105, 225, 0.18);
+    }
+
+    body[data-bs-theme="light"] #hero .primary-bg-btn:hover {
+        background: #3158d4 !important;
+    }
+
+    body[data-bs-theme="light"] #hero .secondary-bg-btn {
+        color: #ffffff !important;
+        background: #20242d !important;
+        border: 0;
+        box-shadow: 0 8px 20px rgba(32, 36, 45, 0.14);
+    }
+
+    body[data-bs-theme="light"] #hero .secondary-bg-btn:hover {
+        background: #11141a !important;
+    }
+
+
+    /* =========================================================
+       HERO PORTRAIT
+       ========================================================= */
+
+    #hero .hero-portrait {
+        position: relative;
+        top: -108px;
+    }
+
+    body[data-bs-theme="light"] #hero .hero-portrait::before {
+        content: "";
+        position: absolute;
+        width: 380px;
+        height: 380px;
+        right: 5%;
+        top: 18%;
+        border-radius: 50%;
+        background: radial-gradient(
+            circle,
+            rgba(65, 105, 225, 0.10),
+            rgba(239, 71, 111, 0.04) 55%,
+            transparent 72%
+        );
+        filter: blur(8px);
+        z-index: 0;
+    }
+
+    body[data-bs-theme="light"] #hero .hero-portrait .pic {
+        position: relative;
+        z-index: 1;
+    }
+
+
+    /* =========================================================
+       GENERAL LIGHT MODE TEXT
+       ========================================================= */
+
+    body[data-bs-theme="light"] .section-heading {
+        color: #20242d;
+    }
+
+    body[data-bs-theme="light"] .muted-text {
+        color: #6b707c !important;
+    }
+
+    body[data-bs-theme="light"] .bio {
+        color: #555b67;
+    }
+
+
+    /* =========================================================
+       CARDS / PROJECTS
+       ========================================================= */
+
+    body[data-bs-theme="light"] .card {
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid rgba(30, 35, 50, 0.07);
+        box-shadow: 0 10px 35px rgba(30, 35, 50, 0.06);
+    }
+
+    body[data-bs-theme="light"] .card-title,
+    body[data-bs-theme="light"] .title {
+        color: #20242d;
+    }
+
+    body[data-bs-theme="light"] .description {
+        color: #626875;
+    }
+
+    body[data-bs-theme="light"] .stacks {
+        color: #707580;
+    }
+
+
+    /* =========================================================
+       FORMS
+       ========================================================= */
+
+    body[data-bs-theme="light"] .form-control {
+        background: #ffffff;
+        color: #20242d;
+        border: 1px solid #dfe2e8;
+    }
+
+    body[data-bs-theme="light"] .form-control::placeholder {
+        color: #969ba5;
+    }
+
+    body[data-bs-theme="light"] .form-control:focus {
+        background: #ffffff;
+        color: #20242d;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.12);
+    }
+
+
+    /* =========================================================
+       RESPONSIVE PORTRAIT POSITION
+       ========================================================= */
+
+    @media (max-width: 991.98px) {
+        #hero .hero-portrait {
+            top: -18px;
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        #hero .hero-portrait {
+            top: 0;
+        }
+    }
+
+    /* Availability Badge */
+.availability-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0 14px;
+    padding: 9px 14px;
+    border: 1px solid rgba(0, 180, 216, 0.35);
+    border-radius: 12px;
+    background: rgba(0, 180, 216, 0.06);
+}
+
+.availability-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #20c997;
+    box-shadow: 0 0 0 4px rgba(32, 201, 151, 0.12);
+    flex-shrink: 0;
+}
+
+.availability-badge strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.availability-badge small {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.76rem;
+    opacity: 0.65;
+}
+
+@media (max-width: 576px) {
+    .availability-badge {
+        width: 100%;
+        max-width: 340px;
+    }
+}
+
+/* =========================
+   EXPERIENCE
+========================= */
+
+.experience-container {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.experience-item {
+    position: relative;
+    display: flex;
+    gap: 28px;
+}
+
+.experience-marker {
+    position: relative;
+    width: 22px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.experience-marker::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: -30px;
+    width: 2px;
+    background: linear-gradient(
+        to bottom,
+        #ef476f,
+        #00b4d8
+    );
+    opacity: 0.45;
+}
+
+.experience-marker span {
+    position: relative;
+    z-index: 2;
+    width: 13px;
+    height: 13px;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        #ef476f,
+        #00b4d8
+    );
+    box-shadow: 0 0 0 5px rgba(0, 180, 216, 0.08);
+}
+
+.experience-card {
+    flex: 1;
+    padding: 28px 30px;
+    margin-bottom: 35px;
+    border-radius: 18px;
+    border: 1px solid rgba(128, 128, 128, 0.18);
+    background: rgba(128, 128, 128, 0.04);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.experience-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(0, 180, 216, 0.35);
+}
+
+.experience-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.experience-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.experience-header h4 {
+    margin: 6px 0 0;
+    font-size: 1rem;
+    font-weight: 500;
+    opacity: 0.7;
+}
+
+.experience-duration {
+    white-space: nowrap;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    border: 1px solid rgba(0, 180, 216, 0.3);
+}
+
+.experience-description {
+    margin: 20px 0;
+    line-height: 1.8;
+    opacity: 0.75;
+}
+
+.experience-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.experience-tags span {
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    background: rgba(128, 128, 128, 0.09);
+    border: 1px solid rgba(128, 128, 128, 0.12);
+}
+
+@media (max-width: 767.98px) {
+
+    .experience-item {
+        gap: 14px;
+    }
+
+    .experience-card {
+        padding: 22px 20px;
+    }
+
+    .experience-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .experience-duration {
+        align-self: flex-start;
+    }
+}
+
+/* =========================
+   CERTIFICATIONS
+========================= */
+
+.certificate-card {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid rgba(128, 128, 128, 0.18);
+    border-radius: 16px;
+    background: rgba(128, 128, 128, 0.04);
+    transition: all 0.3s ease;
+}
+
+.certificate-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 180, 216, 0.4);
+}
+
+.certificate-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    font-size: 1.35rem;
+    background: linear-gradient(
+        135deg,
+        rgba(239, 71, 111, 0.12),
+        rgba(0, 180, 216, 0.12)
+    );
+}
+
+.certificate-content {
+    min-width: 0;
+}
+
+.certificate-content h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.certificate-content p {
+    margin: 4px 0 8px;
+    font-size: 0.78rem;
+    opacity: 0.6;
+}
+
+.certificate-content span {
+    font-size: 0.78rem;
+    font-weight: 500;
+    background: linear-gradient(
+        90deg,
+        #ef476f,
+        #00b4d8
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.certificate-content span i {
+    margin-left: 3px;
+}
+</style>
+
+    <!-- Preload first-viewport image -->
+    <link rel="preload" href="assets/images/portrait-640.png" as="image" imagesrcset="assets/images/portrait-360.png 360w, assets/images/portrait-640.png 640w" imagesizes="(max-width: 576px) 170px, 45vw">
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "@id": "#haroon-bin-umair",
+            "name": "Haroon Bin Umair",
+            "jobTitle": "Kotlin Multiplatform Mobile App Developer",
+            "description": "Kotlin Multiplatform and Compose Multiplatform developer building Android and iOS apps, Jetpack Compose interfaces, automation tools, and performant mobile experiences.",
+            "image": "assets/images/portrait-640.png",
+            "url": "/",
+            "sameAs": [
+                "https://github.com/har00nbinumair",
+                "https://www.linkedin.com/in/haroon-bin-umair-61ba39327"
+            ],
+            "knowsAbout": [
+                "Kotlin",
+                "Kotlin Multiplatform",
+                "Compose Multiplatform",
+                "Jetpack Compose",
+                "Android development",
+                "iOS development",
+                "Mobile app performance",
+                "n8n automation"
+            ]
+        }
     </script>
 
 </head>
 
-<body data-bs-theme="dark" data-bs-spy="scroll" data-bs-target="#navbar">
+<body data-bs-theme="dark">
 
-    <!-- Preloader -->
-    <div id="preloader"></div>
-    
     <!-- Header -->
     <header id="header">
         <nav id="navbar" class="navbar navbar-expand-md">
@@ -83,6 +654,8 @@
                         <ul class="navbar-nav nav-underline justify-content-end flex-grow-1">
                             <li class="nav-item" data-aos="fade-down" data-aos-delay="500" data-bs-dismiss="offcanvas"><a href="#hero" class="nav-link active" aria-current="page">Home</a></li>
                             <li class="nav-item" data-aos="fade-down" data-aos-delay="600" data-bs-dismiss="offcanvas"><a href="#about" class="nav-link">About</a></li>
+                                                        <li class="nav-item" data-aos="fade-down" data-aos-delay="600" data-bs-dismiss="offcanvas"><a href="#experience" class="nav-link">Experience</a></li>
+
                             <li class="nav-item" data-aos="fade-down" data-aos-delay="700" data-bs-dismiss="offcanvas" ><a href="#skills" class="nav-link">Skills</a></li>
                             <li class="nav-item" data-aos="fade-down" data-aos-delay="800" data-bs-dismiss="offcanvas"><a href="#projects" class="nav-link">Projects</a></li>
                             <!-- <li class="nav-item" data-aos="fade-down" data-aos-delay="900" data-bs-dismiss="offcanvas"><a href="#blogs" class="nav-link">Blogs</a></li> -->
@@ -102,27 +675,40 @@
             <div class="row about-content">
                 <div class="col-lg-5 order-lg-2">
                     <div class="hero-portrait">
-                        <div class="pic" data-aos="fade-up" data-aos-delay="600"></div>
+                        <img src="assets/images/portrait-640.png" srcset="assets/images/portrait-360.png 360w, assets/images/portrait-640.png 640w" sizes="(max-width: 576px) 170px, 45vw" class="pic" alt="Haroon Bin Umair Kotlin Multiplatform mobile app developer" width="640" height="777" fetchpriority="high" decoding="async" data-aos="fade-up" data-aos-delay="600">
                     </div>
                 </div>
                 <div class="col-lg-7 order-lg-1 hero-content">
                     <span class="h3" data-aos="fade-up" data-aos-delay="0">Hello, I'm</span>
-                    <h1 class="name" data-aos="fade-up" data-aos-delay="200"><span>Haroon Bin Umair</h1>
-                    <button type="button" class="btn btn-sm mt-3 mb-3 btn-showcase"  data-aos="fade-up" data-aos-delay="400"><i class="bi bi-stars"></i> Mobile Application Developer</button>
-<p class="tagline mb-3" data-aos="fade-up" data-aos-delay="600">
-    Started <span class="underline">curiously</span> experimenting with Android apps years ago. Now, building powerful and seamless mobile experiences with Kotlin and Compose Multiplatform , this time <span class="underline">professionally</span>.
-</p>
+                    <h1 class="name" data-aos="fade-up" data-aos-delay="200"><span>Haroon Bin Umair</span></h1>
+                    <button type="button" class="btn btn-sm mt-3 mb-3 btn-showcase">
+    <i class="bi bi-stars"></i> Mobile Software Developer · Android · Kotlin Multiplatform
+</button>
+
+<p class="tagline mb-3">
+    I build production-ready Android and cross-platform applications using Kotlin,
+    Jetpack Compose, Kotlin Multiplatform, and Compose Multiplatform. With 2+ years
+    of professional experience, I focus on scalable architecture, API integration,
+    clean code, and reliable mobile experiences.
+</p>   
+<div class="availability-badge" data-aos="fade-up" data-aos-delay="650">
+    <span class="availability-dot"></span>
+    <span>
+        <strong>Available for opportunities</strong>
+        <small>Android · Kotlin Multiplatform · Mobile Development</small>
+    </span>
+</div> 
                     <div class="social-icons pb-2 pt-2 mb-2">
-                        <a href="https://github.com/har00nbinumair" target="_blank" class="github" data-aos="fade-up" data-aos-delay="620"><i class="bi bi-github"></i></a>
+                        <a href="https://github.com/har00nbinumair" target="_blank" rel="noopener" aria-label="Haroon Bin Umair on GitHub" class="github" data-aos="fade-up" data-aos-delay="620"><i class="bi bi-github"></i></a>
                         <!-- <a href="https://twitter.com/_itsvj/" target="_blank" class="twitter-x" data-aos="fade-up" data-aos-delay="64 0"><i class="bi bi-twitter-x"></i></a> -->
                         <!-- <a href="https://www.instagram.com/haroonbinumair00?igsh=ZHdqbDJmOTBubDRo" target="_blank" class="instagram" data-aos="fade-up" data-aos-delay="660"><i class="bi bi-instagram"></i></a> -->
                         <!-- <a href="" target="_blank" class="youtube" data-aos="fade-up" data-aos-delay="680"><i class="bi bi-youtube"></i></a> -->
-                        <a href="https://www.linkedin.com/in/haroon-bin-umair-61ba39327?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="linkedin" data-aos="fade-up" data-aos-delay="690"><i class="bi bi-linkedin"></i></a>
-                        <a href="https://discord.gg/qgHy36aR" target="_blank" class="discord" data-aos="fade-up" data-aos-delay="690"><i class="bi bi-discord"></i></a>
+                        <a href="https://www.linkedin.com/in/haroon-bin-umair-61ba39327" target="_blank" rel="noopener" aria-label="Haroon Bin Umair on LinkedIn" class="linkedin" data-aos="fade-up" data-aos-delay="690"><i class="bi bi-linkedin"></i></a>
+                        <a href="https://discord.gg/qgHy36aR" target="_blank" rel="noopener" aria-label="Haroon Bin Umair on Discord" class="discord" data-aos="fade-up" data-aos-delay="690"><i class="bi bi-discord"></i></a>
                     </div>
                     <div class="d-flex call-to-action">
                         <a href="#contact" data-aos="fade-up" data-aos-delay="700"><button type="button" class="btn me-4 primary-bg-btn"><i class="bi bi-envelope"></i> Contact Me</button></a>
-                        <a href="#projects" data-aos="fade-up" data-aos-delay="800"><button type="button" class="btn btn-light secondary-bg-btn">View Portfolio <i class="bi bi-arrow-up-right-circle"></i></button></a>
+                        <a href="#projects" data-aos="fade-up" data-aos-delay="800"><button type="button" class="btn btn-light secondary-bg-btn">View My Work <i class="bi bi-arrow-up-right-circle"></i></button></a>
                     </div>                    
                 </div>
             </div>
@@ -152,7 +738,7 @@
                             <div class="circle"><i class="bi bi-code-slash"></i></i></div>
                         </div>
                         <div class="card-body">
-                            <p class="card-title">Developing</p>
+                            <pta class="card-title">Developing</p>
                             <p class="card-text">After designing, I dive into development. Coding is where I bring designs to life, turning concepts into digital experiences. Each line of code reflects my vision for functionality and elegance, showcasing my commitment to excellence.</p>
                         </div>
                     </div>
@@ -181,98 +767,192 @@
             <p class="text-center muted-text mt-3 mb-4"></p>
             <div class="row justify-content-center" data-aos="fade-down" data-aos-delay="200">
                 <div class="col-lg-5 about-portrait">
-                    <img src="assets/images/portrait.png"  class="img-fluid pic" alt="About Me Portrait">
+                    <img src="assets/images/portrait-640.png" srcset="assets/images/portrait-360.png 360w, assets/images/portrait-640.png 640w" sizes="(max-width: 576px) 90vw, 350px" class="img-fluid pic" alt="Haroon Bin Umair, Kotlin Multiplatform and Compose Multiplatform developer" width="640" height="777" loading="lazy" decoding="async">
                 </div>
                 <div class="col-lg-7">
     <p class="bio">
-        Hey there, I'm Haroon Bin Umair, a passionate Mobile Application Developer who loves turning ideas into seamless digital experiences. My journey started with curiosity for how apps work, and over time, it evolved into a full-time passion for building modern Android and iOS applications using Kotlin and Compose Multiplatform.
-        </br></br>
-        I enjoy crafting clean, user-friendly interfaces and developing features that truly make a difference. Whether it’s designing fluid UI experiences in Jetpack Compose or optimizing app performance, I aim to create apps that feel great to use and perform flawlessly.
-        </br></br>
-        Outside of coding, I love exploring new technologies, learning design principles, and diving into creative side projects. For me, development is more than just writing code , it’s about creating experiences that connect people with technology.
-    </p>
+    I'm Haroon Bin Umair, a Mobile Software Developer with 2+ years of
+    professional experience building Android applications and cross-platform
+    software. I specialize in Kotlin, Jetpack Compose, Kotlin Multiplatform
+    (KMP), and Compose Multiplatform, with hands-on experience building and
+    shipping applications for Android, iOS, and desktop.
+
+    <br><br>
+
+    I work with modern Android architecture and development practices,
+    including MVVM/MVI, ViewModel, StateFlow, Coroutines, Room, Navigation,
+    and dependency injection with Koin and Dagger/Hilt. I also have practical
+    experience integrating REST APIs and working with Retrofit, OkHttp, Ktor,
+    Kotlinx Serialization, and local data storage.
+
+    <br><br>
+
+    My project experience includes cross-platform navigation and ride-booking
+    applications, language-learning software, Android utilities, a healthcare
+    management system, and automation tools built with n8n. I enjoy taking
+    real-world requirements, solving technical challenges, and turning them
+    into clean, reliable, and maintainable software.
+
+    <br><br>
+
+    Beyond mobile development, I have experience with web and backend
+    technologies including PHP, JavaScript, Node.js, and Express.js. I value
+    collaboration, continuous learning, and good engineering practices, and
+    I use tools such as Git, GitHub, and AI-assisted development tools to
+    improve my workflow while keeping code quality and product requirements
+    at the center.
+</p>
 </div>
 
             </div>
         </div>
     </section>
 
+    <!-- Experience -->
+<section id="experience">
+    <div class="container">
+
+        <h6 class="text-center">
+            <span class="btn btn-sm theme-button theme-text">
+                Where I've worked
+            </span>
+        </h6>
+
+        <h2 class="section-heading text-center">Experience</h2>
+
+        <p class="text-center muted-text mt-3 mb-5">
+            My professional experience building mobile applications and
+            working with modern software development technologies.
+        </p>
+
+        <div class="experience-container">
+
+            <!-- Dev Technologix -->
+            <div class="experience-item" data-aos="fade-up" data-aos-delay="200">
+
+                <div class="experience-marker">
+                    <span></span>
+                </div>
+
+                <div class="experience-card">
+
+                    <div class="experience-header">
+                        <div>
+                            <h3>Mobile Application Developer</h3>
+                            <h4>Dev Technologix</h4>
+                        </div>
+
+                        <span class="experience-duration">
+                            2+ Years
+                        </span>
+                    </div>
+
+                    <p class="experience-description">
+                        Worked on Android and cross-platform mobile
+                        applications using Kotlin and modern Android
+                        development technologies. Contributed to
+                        production applications while working across
+                        UI development, API integration, application
+                        architecture, debugging, and performance
+                        improvements.
+                    </p>
+
+                    <div class="experience-tags">
+                        <span>Kotlin</span>
+                        <span>Android</span>
+                        <span>Jetpack Compose</span>
+                        <span>Kotlin Multiplatform</span>
+                        <span>Compose Multiplatform</span>
+                        <span>REST APIs</span>
+                        <span>MVVM</span>
+                        <span>MVI</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
     <!-- Skills -->
     <section id="skills">
         <div class="container">
             <h6 class="text-center"><span class="btn btn-sm theme-button theme-text">What do I know?</span></h6>
-            <h2 class="section-heading text-center">Skills</h2>
-            <p class="text-center muted-text mt-3 mb-4">Here are some of the technologies that are part of my current stack:</p>
+            <h2 class="section-heading text-center">Technical Skills</h2>
+            <p class="text-center muted-text mt-3 mb-4">Technologies and frameworks I use to build modern, production-ready applications:</p>
             <div class="row justify-content-center row-cols-2 row-cols-md-3 row-cols-lg-6 mt-4 gy-4 skills-container" data-aos="fade-up" data-aos-delay="200">
                 <div class="col">
                     <div class="skill">
-                        <img class="skill-image" src="assets/images/kotlin.png" alt="KOTLIN">
+                        <img class="skill-image" src="assets/images/kotlin.png" alt="Kotlin" width="192" height="192" loading="lazy" decoding="async">
                         <p class="skill-name">Kotlin</p>
                     </div>
                 </div>
                 <div class="col">
                     <div class="skill">
-                        <img class="skill-image" src="assets/images/kotlin_multiplatform.png" alt="KotlinMultiplatform"/>
+                        <img class="skill-image" src="assets/images/kotlin_multiplatform.png" alt="Kotlin Multiplatform" width="192" height="192" loading="lazy" decoding="async"/>
                         <p class="skill-name" style="text-align: center;">Kotlin <br/> Multiplatform</p>
                     </div>
                 </div>
                 <div class="col">
                     <div class="skill">
-                        <img class="skill-image" src="assets/images/compose_multiplatform.png" alt="ComposeMultiplatform"/>
+                        <img class="skill-image" src="assets/images/compose_multiplatform.png" alt="Compose Multiplatform" width="200" height="224" loading="lazy" decoding="async"/>
                         <p class="skill-name" style="text-align:center;" >Compose Multiplatform</p>
                     </div>
                 </div>
                 <div class="col">
                     <div class="skill">
-                        <img class="skill-image" src="assets/images/skills/n8n.svg" alt="N8N"/>
+                        <img class="skill-image" src="assets/images/skills/n8n.svg" alt="n8n automation" width="71" height="71" loading="lazy" decoding="async"/>
                         <p class="skill-name" style="text-align:center;" >n8n</p>
                     </div>
                 </div>
                 <div class="col">
                     <div class="skill">
-                        <img class="skill-image" src="assets/images/skills/xml.png" alt="XML"/>
+                        <img class="skill-image" src="assets/images/skills/xml-128.png" alt="XML" width="114" height="128" loading="lazy" decoding="async"/>
                         <p class="skill-name" style="text-align:center;" >XML</p>
                     </div>
                 </div>
                  <div class="col">
                     <div class="skill">
-                        <img class="skill-image" src="assets/images/skills/java-seeklogo.png" alt="Java"/>
+                        <img class="skill-image" src="assets/images/skills/java-seeklogo-128.png" alt="Java" width="94" height="128" loading="lazy" decoding="async"/>
                         <p class="skill-name" style="text-align:center;" >Java</p>
                     </div>
                 </div>
                  <div class="col">
                     <div class="skill">
-                        <img class="skill-image" src="assets/images/skills/php.svg" alt="PHP"/>
+                        <img class="skill-image" src="assets/images/skills/php.svg" alt="PHP" width="71" height="71" loading="lazy" decoding="async"/>
                         <p class="skill-name" style="text-align:center;" >Php</p>
                     </div>
                 </div>
                 <div class="col">
                     <div class="skill">
-                        <img class="skill-image" src="assets/images/skills/HTML.svg" alt="HTML"/>
+                        <img class="skill-image" src="assets/images/skills/HTML.svg" alt="HTML" width="71" height="71" loading="lazy" decoding="async"/>
                         <p class="skill-name" style="text-align:center;" >HTML</p>
                     </div>
                 </div>
                 <div class="col">
                     <div class="skill">
-                        <img class="skill-image" src="assets/images/skills/CSS.svg" alt="CSS"/>
+                        <img class="skill-image" src="assets/images/skills/CSS.svg" alt="CSS" width="71" height="71" loading="lazy" decoding="async"/>
                         <p class="skill-name" style="text-align:center;" >CSS</p>
                     </div>
                 </div>
                 <div class="col">
                     <div class="skill">
-                        <img class="skill-image" src="assets/images/skills/JS.svg" alt="JavaScript">
+                        <img class="skill-image" src="assets/images/skills/JS.svg" alt="JavaScript" width="71" height="71" loading="lazy" decoding="async">
                         <p class="skill-name">JS</p>
                     </div>
                 </div>
                 <div class="col">
                     <div class="skill">
-                        <img class="skill-image" src="assets/images/skills/NodeJS.svg" alt="NodeJS">
+                        <img class="skill-image" src="assets/images/skills/NodeJS.svg" alt="Node.js" width="71" height="71" loading="lazy" decoding="async">
                         <p class="skill-name">NodeJS</p>
                     </div>
                 </div>
                 <div class="col">
                     <div class="skill">
-                        <img class="skill-image" src="assets/images/skills/ExpressJS.png" alt="ExpressJS">
+                        <img class="skill-image" src="assets/images/skills/ExpressJS.png" alt="Express.js" width="64" height="64" loading="lazy" decoding="async">
                         <p class="skill-name">ExpressJS</p>
                     </div>
                 </div>
@@ -284,13 +964,13 @@
                 </div> -->
                 <div class="col">
                     <div class="skill">
-                        <img class="skill-image" src="assets/images/skills/Bootstrap.svg" alt="Bootstrap">
+                        <img class="skill-image" src="assets/images/skills/Bootstrap.svg" alt="Bootstrap" width="71" height="71" loading="lazy" decoding="async">
                         <p class="skill-name">Bootstrap</p>
                     </div>
                 </div>
                 <div class="col">
                     <div class="skill">
-                        <img class="skill-image" src="assets/images/skills/C.svg" alt="C">
+                        <img class="skill-image" src="assets/images/skills/C.svg" alt="C programming" width="71" height="71" loading="lazy" decoding="async">
                         <p class="skill-name">C</p>
                     </div>
                 </div>
@@ -313,38 +993,38 @@
     <!-- Tools -->
     <section id="tools">
         <div class="container">
-            <h6 class="text-center"><span class="btn btn-sm theme-button theme-text">What I uses?</span></h6>
+            <h6 class="text-center"><span class="btn btn-sm theme-button theme-text">What I use</span></h6>
             <h2 class="section-heading text-center">Tools</h2>
-            <p class="text-center muted-text mt-3 mb-4">Tech stack known? Here are tools that I runs:</p>
+            <p class="text-center muted-text mt-3 mb-4">The tools I use throughout development, testing, and delivery:</p>
             <div class="row justify-content-center row-cols-2 row-cols-md-3 row-cols-lg-6 mt-4 gy-4 tools-container" data-aos="fade-down" data-aos-delay="200">
                 <div class="col">
                     <div class="tool">
-                        <img class="tool-image" src="assets/images/tools/android_studio.png" alt="AndroidStudio">
+                        <img class="tool-image" src="assets/images/tools/android_studio.png" alt="Android Studio" width="48" height="48" loading="lazy" decoding="async">
                         <p class="tool-name">Android Studio</p>
                     </div>
                 </div>
                 <div class="col">
                     <div class="tool">
-                        <img class="tool-image" src="assets/images/tools/xcode-seeklogo.png" alt="XCode">
-                        <p class="tool-name">X Code</p>
+                        <img class="tool-image" src="assets/images/tools/xcode-seeklogo-128.png" alt="Xcode" width="125" height="128" loading="lazy" decoding="async">
+                        <p class="tool-name">Xcode</p>
                     </div>
                 </div>
                 <div class="col">
                     <div class="tool">
-                        <img class="tool-image" src="assets/images/tools/vscode.svg" alt="VSCode">
+                        <img class="tool-image" src="assets/images/tools/vscode.svg" alt="Visual Studio Code" width="71" height="71" loading="lazy" decoding="async">
                         <p class="tool-name">VSCode</p>
                     </div>
                 </div>
                 <div class="col">
                     <div class="tool">
-                        <img class="tool-image" src="assets/images/tools/git.svg" alt="Git">
+                        <img class="tool-image" src="assets/images/tools/git.svg" alt="Git" width="71" height="71" loading="lazy" decoding="async">
                         <p class="tool-name">Git</p>
                     </div>
                 </div>
                 <div class="col">
                     <div class="tool">
-                        <img class="tool-image" src="assets/images/tools/github.svg" alt="Github">
-                        <p class="tool-name">Github</p>
+                        <img class="tool-image" src="assets/images/tools/github.svg" alt="GitHub" width="71" height="71" loading="lazy" decoding="async">
+                        <p class="tool-name">GitHub</p>
                     </div>
                 </div>
                 <!-- <div class="col">
@@ -392,14 +1072,15 @@
     <section id="projects">
         <div class="container">
             <h6 class="text-center"><span class="btn btn-sm theme-button theme-text">What I've done?</span></h6>
-            <h2 class="section-heading text-center">Projects</h2>
-            <div class="row justify-content-center mt-4 gy-4" data-aos="fade-up" data-aos-delay="200">
-                <div class="col-lg-3 col-md-5">
+            <h2 class="section-heading text-center">Selected Projects</h2>
+            <p class="text-center muted-text mt-3 mb-4">A selection of mobile, cross-platform, and automation projects I have built and worked on:</p>
+            <div class="row justify-content-center mt-4 g-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="col-xl-4 col-md-6">
                     <div class="card project-card">
                         <div class="card-body">
                             <div class="d-flex align-items-center">
                                 <div class="col-3">
-                                    <img src="assets/images/projects/logo.png" class="img-fluid icon" alt="Driver Application Logo">
+                                    <img src="assets/images/projects/logo.png" class="img-fluid icon" alt="momap driver application logo" width="512" height="512" loading="lazy" decoding="async">
                                 </div>
                                 <div class="col-9 p-0">
                                     <a class="card-title title" target="_blank">momap driver</a>
@@ -417,17 +1098,17 @@
                             <div class="overlay">
                                 <a class="btn" target="_blank"><i class="bi bi-arrow-up-right-circle-fill"></i></a>
                             </div>
-                            <img src="assets/images/projects/momap_driver_navigation_application.png" class="card-img-top banner" alt="momapDriverImg">
+                            <img src="assets/images/projects/momap_driver_navigation_application.png" class="card-img-top banner" alt="momap driver Kotlin Multiplatform navigation app" width="360" height="801" loading="lazy" decoding="async">
                         </div>
                     </div>
                 </div>
 
-                <div class="col-lg-3 col-md-5">
+                <div class="col-xl-4 col-md-6">
                     <div class="card project-card">
                         <div class="card-body">
                             <div class="d-flex align-items-center">
                                 <div class="col-3">
-                                    <img src="assets/images/projects/logo.png" class="img-fluid icon" alt="momap passenger">
+                                    <img src="assets/images/projects/logo.png" class="img-fluid icon" alt="momap passenger application logo" width="512" height="512" loading="lazy" decoding="async">
                                 </div>
                                 <div class="col-9 p-0">
                                     <a  class="card-title title" target="_blank">momap passenger</a>
@@ -445,17 +1126,17 @@
                             <div class="overlay">
                                 <a class="btn" target="_blank"><i class="bi bi-arrow-up-right-circle-fill"></i></a>
                             </div>
-                            <img src="assets/images/projects/moma-passenger.png" class="card-img-top banner" alt="momap passenger">
+                            <img src="assets/images/projects/moma-passenger.png" class="card-img-top banner" alt="momap passenger Kotlin Multiplatform ride booking app" width="720" height="1600" loading="lazy" decoding="async">
                         </div>
                     </div>
                 </div>
 
-                <div class="col-lg-3 col-md-5">
+                <div class="col-xl-4 col-md-6">
                     <div class="card project-card cursor-not-allowed">
                         <div class="card-body ">
                             <div class="d-flex align-items-center">
                                 <div class="col-2">
-                                    <img src="assets/images/projects/app_icon.png" class="img-fluid icon" alt="Call Sceduler">
+                                    <img src="assets/images/projects/app_icon-128.png" class="img-fluid icon" alt="Gritty Spanish app icon" width="128" height="128" loading="lazy" decoding="async">
                                 </div>
                                 <div class="col-7 p-0">
                                     <span class="card-title title">Gritty Spanish</span>
@@ -473,17 +1154,17 @@
                             <div class="overlay">
                                 <i class="bi bi-hourglass-split"></i>
                             </div>
-                            <img src="assets/images/projects/gritty_spanish.jpeg" class="card-img-top banner" alt="Gritty Spanish">
+                            <img src="assets/images/projects/gritty_spanish.jpeg" class="card-img-top banner" alt="Gritty Spanish Kotlin Multiplatform language learning app" width="720" height="1600" loading="lazy" decoding="async">
                         </div>
                     </div>
                 </div>
 
-                <div class="col-lg-3 col-md-5">
+                <div class="col-xl-4 col-md-6">
                     <div class="card project-card cursor-not-allowed">
                         <div class="card-body ">
                             <div class="d-flex align-items-center">
                                 <div class="col-2">
-                                    <img src="assets/images/skills/n8n.svg" class="img-fluid icon" alt="n8n Logo">
+                                    <img src="assets/images/skills/n8n.svg" class="img-fluid icon" alt="n8n automation logo" width="71" height="71" loading="lazy" decoding="async">
                                 </div>
                                 <div class="col-7 p-0">
                                     <span class="card-title title">n8n Smart Assistant</span>
@@ -501,17 +1182,17 @@
                             <div class="overlay">
                                 <i class="bi bi-hourglass-split"></i>
                             </div>
-                            <img src="assets/images/projects/n8n_chat.jpeg" class="card-img-top banner" alt="n8n Chat">
+                            <img src="assets/images/projects/n8n_chat.jpeg" class="card-img-top banner" alt="n8n Smart Assistant automation chatbot" width="720" height="1456" loading="lazy" decoding="async">
                         </div>
                     </div>
                 </div>
 
-                <div class="col-lg-3 col-md-5">
+                <div class="col-xl-4 col-md-6">
                     <div class="card project-card cursor-not-allowed">
                         <div class="card-body ">
                             <div class="d-flex align-items-center">
                                 <div class="col-2">
-                                    <img src="assets/images/projects/multiligualKeyboard_logo.png" class="img-fluid icon" alt="MultiLingual Keyboard">
+                                    <img src="assets/images/projects/multiligualKeyboard_logo.png" class="img-fluid icon" alt="MultiLingual Keyboard app logo" width="142" height="142" loading="lazy" decoding="async">
                                 </div>
                                 <div class="col-7 p-0">
                                     <span class="card-title title">MultiLingual Keyboard</span>
@@ -529,17 +1210,17 @@
                             <div class="overlay">
                                 <i class="bi bi-hourglass-split"></i>
                             </div>
-                            <img src="assets/images/projects/multilingual_keyboard.png" class="card-img-top banner" alt="MultiLingual Keyboard">
+                            <img src="assets/images/projects/multilingual_keyboard.png" class="card-img-top banner" alt="MultiLingual Keyboard Android app built with Kotlin and Compose" width="1500" height="3248" loading="lazy" decoding="async">
                         </div>
                     </div>
                 </div>
 
-                <div class="col-lg-3 col-md-5">
+                <div class="col-xl-4 col-md-6">
                     <div class="card project-card cursor-not-allowed">
                         <div class="card-body ">
                             <div class="d-flex align-items-center">
                                 <div class="col-3">
-                                    <img src="assets/images/projects/call_sceduler_logo.png" class="img-fluid icon" alt="Call Sceduler">
+                                    <img src="assets/images/projects/call_sceduler_logo-128.png" class="img-fluid icon" alt="Call Scheduler app logo" width="128" height="128" loading="lazy" decoding="async">
                                 </div>
                                 <div class="col-9 p-0">
                                     <span class="card-title title">Call Scheduler</span>
@@ -557,7 +1238,7 @@
                             <div class="overlay">
                                 <i class="bi bi-hourglass-split"></i>
                             </div>
-                            <img src="assets/images/projects/call_sceduler.png" class="card-img-top banner" alt="Call Scheduler Keyboard">
+                            <img src="assets/images/projects/call_sceduler.png" class="card-img-top banner" alt="Call Scheduler Kotlin Android calling app" width="720" height="1432" loading="lazy" decoding="async">
                         </div>
                     </div>
                 </div>
@@ -687,13 +1368,206 @@
         </div>
     </section> -->
 
+    <!-- Certifications -->
+<section id="certifications">
+    <div class="container">
+
+        <h6 class="text-center">
+            <span class="btn btn-sm theme-button theme-text">
+                Continuous Learning
+            </span>
+        </h6>
+
+        <h2 class="section-heading text-center">
+            Certifications & Learning
+        </h2>
+
+        <p class="text-center muted-text mt-3 mb-5">
+            Courses and certifications that have contributed to my
+            software development foundation and technical skills.
+        </p>
+
+        <div class="row justify-content-center g-4">
+
+            <!-- Backend -->
+            <div class="col-lg-4 col-md-6">
+                <a href="assets/certificates/backend.pdf"
+                   class="certificate-card"
+                   target="_blank"
+                   rel="noopener">
+
+                    <div class="certificate-icon">
+                        <i class="bi bi-server"></i>
+                    </div>
+
+                    <div class="certificate-content">
+                        <h3>Backend Development</h3>
+                        <p>Backend development fundamentals</p>
+                        <span>View Certificate
+                            <i class="bi bi-arrow-up-right"></i>
+                        </span>
+                    </div>
+
+                </a>
+            </div>
+
+            <!-- Frontend -->
+            <div class="col-lg-4 col-md-6">
+                <a href="assets/certificates/frontend.pdf"
+                   class="certificate-card"
+                   target="_blank"
+                   rel="noopener">
+
+                    <div class="certificate-icon">
+                        <i class="bi bi-window"></i>
+                    </div>
+
+                    <div class="certificate-content">
+                        <h3>Frontend Development</h3>
+                        <p>Frontend development fundamentals</p>
+                        <span>View Certificate
+                            <i class="bi bi-arrow-up-right"></i>
+                        </span>
+                    </div>
+
+                </a>
+            </div>
+
+            <!-- Git / GitHub -->
+            <div class="col-lg-4 col-md-6">
+                <a href="assets/certificates/gitgithub.pdf"
+                   class="certificate-card"
+                   target="_blank"
+                   rel="noopener">
+
+                    <div class="certificate-icon">
+                        <i class="bi bi-github"></i>
+                    </div>
+
+                    <div class="certificate-content">
+                        <h3>Git & GitHub</h3>
+                        <p>Version control and collaboration</p>
+                        <span>View Certificate
+                            <i class="bi bi-arrow-up-right"></i>
+                        </span>
+                    </div>
+
+                </a>
+            </div>
+
+            <!-- MERN -->
+            <div class="col-lg-4 col-md-6">
+                <a href="assets/certificates/mern.pdf"
+                   class="certificate-card"
+                   target="_blank"
+                   rel="noopener">
+
+                    <div class="certificate-icon">
+                        <i class="bi bi-code-slash"></i>
+                    </div>
+
+                    <div class="certificate-content">
+                        <h3>MERN Stack</h3>
+                        <p>MongoDB · Express · React · Node.js</p>
+                        <span>View Certificate
+                            <i class="bi bi-arrow-up-right"></i>
+                        </span>
+                    </div>
+
+                </a>
+            </div>
+
+            <!-- PHP -->
+            <div class="col-lg-4 col-md-6">
+                <a href="assets/certificates/php.png"
+                   class="certificate-card"
+                   target="_blank"
+                   rel="noopener">
+
+                    <div class="certificate-icon">
+                        <i class="bi bi-filetype-php"></i>
+                    </div>
+
+                    <div class="certificate-content">
+                        <h3>PHP</h3>
+                        <p>PHP development</p>
+                        <span>View Certificate
+                            <i class="bi bi-arrow-up-right"></i>
+                        </span>
+                    </div>
+
+                </a>
+            </div>
+
+            <!-- React -->
+            <div class="col-lg-4 col-md-6">
+                <a href="assets/certificates/react.pdf"
+                   class="certificate-card"
+                   target="_blank"
+                   rel="noopener">
+
+                    <div class="certificate-icon">
+                        <i class="bi bi-filetype-jsx"></i>
+                    </div>
+
+                    <div class="certificate-content">
+                        <h3>React</h3>
+                        <p>React development</p>
+                        <span>View Certificate
+                            <i class="bi bi-arrow-up-right"></i>
+                        </span>
+                    </div>
+
+                </a>
+            </div>
+
+            <!-- WellBeing -->
+            <div class="col-lg-4 col-md-6">
+                <a href="assets/certificates/wellbeing.pdf"
+                   class="certificate-card"
+                   target="_blank"
+                   rel="noopener">
+
+                    <div class="certificate-icon">
+                        <i class="bi bi-heart-pulse"></i>
+                    </div>
+
+                    <div class="certificate-content">
+                        <h3>WellBeing</h3>
+                        <p>Professional development</p>
+                        <span>View Certificate
+                            <i class="bi bi-arrow-up-right"></i>
+                        </span>
+                    </div>
+
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
     <!-- Contact -->
     <section id="contact">
         <div class="container">
             <h6 class="text-center"><span class="btn btn-sm theme-button theme-text">What's next!</span></h6>
             <h2 class="section-heading text-center">Get In Touch</h2>
-            <p class="text-center muted-text mt-3 mb-4">Interested in working together? We should schedule a time to chat. I'll bring the coffee.</p>
-            <div class="row justify-content-center" data-aos="fade-down" data-aos-delay="500">
+<p class="text-center muted-text mt-3 mb-4">
+    I'm currently open to Android, Kotlin Multiplatform, and mobile software
+    development opportunities. Have a project, product, or opportunity in
+    mind? I'd be happy to discuss it.
+</p>
+
+<div class="text-center mb-4">
+    <div class="availability-badge contact-availability">
+        <span class="availability-dot"></span>
+        <span>
+            <strong>Currently available</strong>
+            <small>Open to mobile development opportunities</small>
+        </span>
+    </div>
+</div>            <div class="row justify-content-center" data-aos="fade-down" data-aos-delay="500">
                 <div class="col-lg-8">
                     <div class="contact-form">
                         <form action="https://formspree.io/f/mwpwgnvb" method="POST">
@@ -745,11 +1619,87 @@
     </button>
 
     <!-- JavaScript -->
-    <script src="assets/js/aos.js" defer></script>
-    <script src="assets/js/jquery-3.7.1.min.js" defer></script>
-    <script src="assets/js/owl.carousel.min.js" defer></script>
     <script src="assets/js/bootstrap.min.js" defer></script>
     <script src="assets/js/script.js" defer></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const navLinks = Array.from(
+            document.querySelectorAll('#navbar .navbar-nav .nav-link')
+        );
+
+        const sections = navLinks
+            .map(link => document.querySelector(link.getAttribute('href')))
+            .filter(Boolean);
+
+        function setActiveSection(id) {
+            navLinks.forEach(link => {
+                const isActive = link.getAttribute('href') === '#' + id;
+
+                link.classList.toggle('active', isActive);
+
+                if (isActive) {
+                    link.setAttribute('aria-current', 'page');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+            });
+        }
+
+        function updateActiveSection() {
+            const navbar = document.getElementById('navbar');
+            const navHeight = navbar ? navbar.offsetHeight : 80;
+
+            // The section whose top has passed this line becomes active.
+            const triggerLine = navHeight + 80;
+
+            let currentSection = sections[0];
+
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+
+                if (sectionTop <= triggerLine) {
+                    currentSection = section;
+                }
+            });
+
+            // Make Contact active when the user reaches the bottom.
+            if (
+                window.innerHeight + window.scrollY >=
+                document.documentElement.scrollHeight - 20
+            ) {
+                currentSection = sections[sections.length - 1];
+            }
+
+            if (currentSection) {
+                setActiveSection(currentSection.id);
+            }
+        }
+
+        // Initial state
+        updateActiveSection();
+
+        // Update while scrolling
+        window.addEventListener('scroll', updateActiveSection, {
+            passive: true
+        });
+
+        // Update after resizing
+        window.addEventListener('resize', updateActiveSection);
+
+        // Highlight immediately when clicking a navigation item
+        navLinks.forEach(link => {
+            link.addEventListener('click', function () {
+                const target = document.querySelector(
+                    this.getAttribute('href')
+                );
+
+                if (target) {
+                    setActiveSection(target.id);
+                }
+            });
+        });
+    });
+</script>
 
 </body>
 </html>

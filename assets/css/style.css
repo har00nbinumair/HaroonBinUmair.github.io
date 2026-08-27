@@ -16,7 +16,7 @@
 
 /* Global Variables */
 :root{
-    --font-family: 'Rubik', sans-serif;
+    --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --primary-color: #415de6;
     --secondary-color: #e64157;
     --tertiary-color: #12c2e9;
@@ -30,6 +30,12 @@
 body{
     font-family: var(--font-family);
     font-weight: 300;
+    background: #05070f;
+}
+
+html,
+body {
+    overflow-x: hidden;
 }
 
 a{
@@ -55,10 +61,10 @@ a:hover{
     left: 0;
     width: 100%;
     height: 100%;
-    background: #000 url(../images/dark-bg.webp) 50% no-repeat;
-    background-size: cover;
-    filter: brightness(50%);
-    -webkit-filter: brightness(50%);
+    background:
+        linear-gradient(135deg, rgba(65, 93, 230, 0.22), transparent 38%),
+        linear-gradient(315deg, rgba(230, 65, 87, 0.16), transparent 34%),
+        #05070f;
     z-index: -1;
 }
 
@@ -86,10 +92,10 @@ a:hover{
     left: 0;
     width: 100%;
     height: 100%;
-    background: #fff url(../images/main_banner_light.jpg) 50% no-repeat;
-    background-size: cover;
-    filter: brightness(90%);
-    -webkit-filter: brightness(90%);
+    background:
+        linear-gradient(135deg, rgba(65, 93, 230, 0.12), transparent 36%),
+        linear-gradient(315deg, rgba(230, 65, 87, 0.1), transparent 34%),
+        #fff;
     z-index: -1;
 }
 
@@ -243,28 +249,6 @@ a:hover{
     color: var(--muted-text);
 }
 
-/* Preloader */
-#preloader {
-    position: fixed;
-    z-index: 99;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    display: block;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    animation: fadeOutPreloader 1s linear 1s forwards;
-    -webkit-animation: fadeOutPreloader 1s linear 1s forwards;
-}
-
-@keyframes fadeOutPreloader {
-    to {
-        opacity: 0;
-        visibility: hidden;
-    }
-}
-
 /*--------------------------------------------------------------
 # Header Section
 --------------------------------------------------------------*/
@@ -368,6 +352,12 @@ a:hover{
     position: relative;
     padding: 160px 0px 50px 0px;
     min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+#hero .container {
+    width: 100%;
 }
 
 #hero .name {
@@ -407,29 +397,38 @@ a:hover{
 }
 
 .hero-portrait .pic {
-    position: absolute;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    width: 45vw;
-    background-size: contain;
-    background-position: bottom;
-    background-repeat: no-repeat;
-    background-image: url(../images/portrait.png);
+    position: relative;
+    display: block;
+    width: min(100%, 420px);
+    max-height: calc(100vh - 170px);
+    height: auto;
+    object-fit: contain;
+    object-position: bottom;
+    margin-inline: auto;
 }
 
-@media (max-width: 576px) {
+.hero-portrait {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 520px;
+    overflow: hidden;
+}
+
+@media (max-width: 991px) {
     #hero {
-        padding: 35px 0px 0px 0px;
+        padding: 110px 0px 60px 0px;
+        min-height: auto;
     }
 
     .hero-portrait {
         position: relative;
         overflow: hidden;
         width: 100%;
-        max-width: 170px;
-        height: 170px;
-        max-height: 170px;
+        max-width: 220px;
+        min-height: 0;
+        height: 220px;
+        max-height: 220px;
         margin: 0 auto;
         border: solid 3px transparent;
         border-radius: 50%;
@@ -440,10 +439,9 @@ a:hover{
 
     .hero-portrait .pic {
         width: 100%;
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        background-image: url(../images/portrait.webp);
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
     }
 
     .hero-content{
@@ -469,6 +467,18 @@ a:hover{
     }
 }
 
+@media (max-width: 576px) {
+    #hero {
+        padding: 95px 0px 50px 0px;
+    }
+
+    .hero-portrait {
+        max-width: 170px;
+        height: 170px;
+        max-height: 170px;
+    }
+}
+
 
 /*--------------------------------------------------------------
 # Things I Love Section
@@ -479,6 +489,15 @@ a:hover{
     background-image: url(../images/grid.png);
     background-size: contain;
     min-height: 100vh;
+}
+
+#about,
+#skills,
+#tools,
+#projects,
+#contact {
+    content-visibility: auto;
+    contain-intrinsic-size: 900px;
 }
 
 #things-i-love .card {
@@ -615,33 +634,40 @@ a:hover{
 --------------------------------------------------------------*/
 
 #skills{
-    padding: 100px 0px;
-    min-height: 100vh;
+    padding: 90px 0px;
+    min-height: auto;
 }
 
 .skill{
     display: flex;
     align-items: center;
+    justify-content: center;
     flex-direction: column;
     background-color: transparent;
-    padding: 18px 0px;
-    border-radius: 25px;
-    backdrop-filter: blur(300px);
-    -webkit-backdrop-filter: blur(300px);
+    min-height: 150px;
+    padding: 18px 10px;
+    border: 1px solid rgba(144,81,227,.34);
+    border-radius: 16px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     box-shadow: 0 0 1px 0 rgba(144,81,227,.5), 0 0 0.5px 0.5px rgba(141,53,229,.336);
     -webkit-box-shadow: 0 0 1px 0 rgba(144,81,227,.5), 0 0 0.5px 0.5px rgba(141,53,229,.336);
 }
 
 .skill-image{
-    width: 71px;
-    padding: 8px;
+    width: 58px;
+    height: 58px;
+    padding: 6px;
+    object-fit: contain;
 }
 
 .skill-name{
-    letter-spacing: 2px;
-    font-size: 17px;
+    letter-spacing: 1px;
+    font-size: 15px;
+    line-height: 1.35;
     padding-top: 5px;
     margin: 0;
+    text-align: center;
 }
 
 /*--------------------------------------------------------------
@@ -649,35 +675,42 @@ a:hover{
 --------------------------------------------------------------*/
 
 #tools{
-    padding: 100px 0px 80px 0px;
+    padding: 90px 0px 70px 0px;
     background-image: url(../images/grid.png);
     background-size: contain;
-    min-height: 100vh;
+    min-height: auto;
 }
 
 .tool{
     display: flex;
     align-items: center;
+    justify-content: center;
     flex-direction: column;
     background-color: transparent;
-    padding: 18px 0px;
-    border-radius: 25px;
-    backdrop-filter: blur(300px);
-    -webkit-backdrop-filter: blur(300px);
+    min-height: 150px;
+    padding: 18px 10px;
+    border: 1px solid rgba(144,81,227,.34);
+    border-radius: 16px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     box-shadow: 0 0 1px 0 rgba(144,81,227,.5), 0 0 0.5px 0.5px rgba(141,53,229,.336);
     -webkit-box-shadow: 0 0 1px 0 rgba(144,81,227,.5), 0 0 0.5px 0.5px rgba(141,53,229,.336);
 }
 
 .tool-image{
-    width: 71px;
-    padding: 8px;
+    width: 58px;
+    height: 58px;
+    padding: 6px;
+    object-fit: contain;
 }
 
 .tool-name{
-    letter-spacing: 2px;
-    font-size: 17px;
+    letter-spacing: 1px;
+    font-size: 15px;
+    line-height: 1.35;
     padding-top: 5px;
     margin: 0;
+    text-align: center;
 }
 
 /*--------------------------------------------------------------
@@ -694,24 +727,32 @@ a:hover{
 
 #projects{
     padding: 100px 0px 80px 0px;
-    min-height: 100vh;
+    min-height: auto;
     background-image: url(../images/grid.png);
     background-size: contain;
 }
 
 .project-card{
     background-color: transparent;
-    padding: 10px;
-    border-radius: 24px;
+    height: 100%;
+    padding: 12px;
+    border: 1px solid rgba(144,81,227,.34);
+    border-radius: 16px;
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     box-shadow: 0 0 1px 0 rgba(144,81,227,.5), 0 0 0.5px 0.5px rgba(141,53,229,.336);
     -webkit-box-shadow: 0 0 1px 0 rgba(144,81,227,.5), 0 0 0.5px 0.5px rgba(141,53,229,.336);
 }
 
+.project-card .card-body {
+    min-height: 92px;
+    padding: 10px 8px;
+}
+
 .project-card .title {
     position: relative;
-    font-size: 18px;
+    font-size: 17px;
+    line-height: 1.2;
     text-decoration: none;
 }
 
@@ -744,25 +785,41 @@ a:hover{
 }
 
 .project-card .icon{
-    max-width: 70%;
+    width: 48px;
+    max-width: 48px;
+    height: 48px;
+    object-fit: contain;
 }
 
 .project-card .description-container{
-    padding-left: inherit;
+    min-height: 94px;
+    padding: 0 8px;
 }
 
 .project-card .description{
-    font-size: 14px;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    font-size: 13px;
+    line-height: 1.45;
 }
 
 .project-card .banner-container{
     position: relative;
+    aspect-ratio: 16 / 10;
     border-radius: 12px;
     overflow: hidden;
+    background: rgba(255, 255, 255, 0.04);
 }
 
 .project-card .banner{
+    width: 100%;
+    height: 100%;
+    display: block;
     border-radius: inherit;
+    object-fit: cover;
+    object-position: top center;
 }
 
 .project-card .overlay {
